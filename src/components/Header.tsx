@@ -37,15 +37,15 @@ export const Header = () => {
                     </li>
                     <li className="flex">
                         <Link className="rounded inline-block px-3 py-2 text-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400" href="https://github.com/perrysidler/totk-armor-tracker"
-                              target="_blank">
+                              target="_blank" aria-label="GitHub">
                             <FontAwesomeIcon icon={faGithub} />
                             {/*<FaGithub />*/}
                         </Link>
                     </li>
                 </ul>
                 <div className="mr-3 ml-auto sm:hidden">
-                    <button className="flex h-8 w-8 items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400" type="button" onClick={() => setMenuOpen((prev) => !prev)}>
-                        <span className="sr-only">Open menu</span>
+                    <button className="flex h-8 w-8 items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400" type="button" onClick={() => setMenuOpen((prev) => !prev)} aria-expanded={menuOpen}>
+                        <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
                         {!menuOpen ? (
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-12 h-12 scale-150" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />

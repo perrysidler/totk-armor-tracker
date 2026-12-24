@@ -37,6 +37,7 @@ export const ArmorSort = () => {
                     <div className="flex grow items-center gap-4 sort-dropdown">
                         <div className="relative w-full">
                             <Listbox.Button
+                                aria-label={`Sort by: ${sortBy.name}`}
                                 className={ClassNames("relative w-full sm:w-48 block cursor-default rounded bg-white py-1 pl-3 pr-10 text-left text-gray-900 shadow-sm sm:text-sm sm:leading-6", focusStyles)}>
                                 <span className="block">{sortBy.name}</span>
                                 <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">

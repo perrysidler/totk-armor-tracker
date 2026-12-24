@@ -5,12 +5,13 @@ import { MouseEvent, useState } from "react";
 import { isMobile } from "react-device-detect";
 
 interface IArmorLevelProps {
+    name: string,
     level: number,
     obtained: boolean,
     onLevelChange: (level: number) => void,
 }
 
-export const ArmorLevel = ({ level, obtained, onLevelChange }: IArmorLevelProps) => {
+export const ArmorLevel = ({ name, level, obtained, onLevelChange }: IArmorLevelProps) => {
     const [ hoverIndex, setHoverIndex ] = useState(-1);
 
     const beginHover = (e: MouseEvent<HTMLButtonElement>) => {
@@ -45,7 +46,8 @@ export const ArmorLevel = ({ level, obtained, onLevelChange }: IArmorLevelProps)
                 {[ ...Array(4) ].map((_, index) => (
                     <button key={index} className="p-0.5 py-1.5 disabled:opacity-25" data-index={index} type="button"
                             onMouseEnter={beginHover} onMouseLeave={endHover} onClick={levelClickHandler}
-                            disabled={!obtained}>
+                            disabled={!obtained} aria-pressed={level >= index + 1}
+                            aria-label={`${name}: ${index === level - 1 ? "reset to base level" : `set to level ${index + 1}`}`}>
                         {level >= index + 1 || hoverIndex >= index ? (
                             <FontAwesomeIcon icon={faStarSolid} className="text-xl" />
                         ) : (

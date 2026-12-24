@@ -3,6 +3,7 @@ import { trackerStore } from "@/store/TrackerStore";
 import { MaterialCard } from "@/components/materials/MaterialCard";
 import { Fragment } from "react";
 import { saveMaterialData } from "@/store/DataManagement";
+import { RupeeTotals } from "@/components/materials/RupeeTotals";
 
 export const MaterialList = () => {
     const { materials, setMaterials } = trackerStore();
@@ -20,6 +21,7 @@ export const MaterialList = () => {
     return (
         <MaterialsCollapsible title={`Materials ${requiredMaterials.length > 0 ? `(${requiredMaterials.length})` : ""}`}
                               tooltip="Click to view required materials"
+                              summary={<RupeeTotals />}
                               classes="mb-6">
             <div className="grid grid-cols-1 gap-x-8 gap-y-1 lg:grid-cols-2 2xl:grid-cols-3 text-right">
                 {requiredMaterials.length === 0 ? (

@@ -28,19 +28,19 @@ export const ArmorFilters = () => {
         >
             <input type="text"
                    className={ClassNames("text-sm block h-8 w-full sm:w-64 rounded border-0 border-black bg-white p-2 text-black sm:inline-block", focusStyles)}
-                   placeholder="Search armors" value={searchTerm} onChange={searchChangeHandler} />
+                   placeholder="Search armors" aria-label="Search armors" value={searchTerm} onChange={searchChangeHandler} />
             <ArmorSort />
             <div className="flex items-center justify-center gap-2">
                 Only Obtained
-                <Toggle value={showObtained} onObtainedChange={filterObtainedChange} />
+                <Toggle label="Only Obtained" value={showObtained} onObtainedChange={filterObtainedChange} />
             </div>
             <div className="flex items-center justify-center gap-2">
                 Only Not Obtained
-                <Toggle value={showNotObtained} onObtainedChange={filterNotObtainedChange} />
+                <Toggle label="Only Not Obtained" value={showNotObtained} onObtainedChange={filterNotObtainedChange} />
             </div>
             <div className="flex items-center justify-center gap-2">
                 Only Upgradeable
-                <Toggle value={showOnlyUpgradeable} onObtainedChange={setShowOnlyUpgradeable} />
+                <Toggle label="Only Upgradeable" value={showOnlyUpgradeable} onObtainedChange={setShowOnlyUpgradeable} />
             </div>
         </div>
     );

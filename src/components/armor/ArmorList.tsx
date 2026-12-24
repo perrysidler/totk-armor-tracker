@@ -14,9 +14,8 @@ const sortBySet = (a: Armor, b: Armor, dir: number) => {
 };
 const sortByBodyPart = (a: Armor, b: Armor, dir: number) => {
     const typeOrder = bodyPartOrder.indexOf(a.bodyPart) - bodyPartOrder.indexOf(b.bodyPart);
-    if (typeOrder < 0) return -1 * dir;
-    if (typeOrder === 0) return (a.sortOrder - b.sortOrder) * dir;
-    return 0;
+    if (typeOrder !== 0) return typeOrder * dir;
+    return (a.sortOrder - b.sortOrder) * dir;
 };
 const sortName = (a: Armor, b: Armor, dir: number) => {
     if (a["name"] < b["name"])
@@ -62,7 +61,8 @@ export const ArmorList = () => {
         return sortMethod.call(this, a, b, sortDirection);
     }
 
-    const filteredArmors = Object.values(armors).filter(armor => armor.name.search(new RegExp(searchTerm, "i")) >= 0)
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+    const filteredArmors = Object.values(armors).filter(armor => armor.name.toLowerCase().includes(normalizedSearch))
         .filter(armor => showObtained && armor.obtained || showNotObtained && !armor.obtained || (!showObtained && !showNotObtained))
         .filter(armor => !showOnlyUpgradeable || armor.isUpgradable)
         .sort(sortArmors);

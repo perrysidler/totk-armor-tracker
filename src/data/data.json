@@ -4707,6 +4707,18 @@
             "wiki": "https://www.zeldadungeon.net/wiki/Silver_Lizalfos_Horn",
             "sortOrder": 160
         },
+        "Silver Lynel Mace Horn": {
+            "name": "Silver Lynel Mace Horn",
+            "image": "Silver_Lynel_Mace_Horn.png",
+            "wiki": "https://www.zeldadungeon.net/wiki/Silver_Lynel_Mace_Horn",
+            "sortOrder": 200
+        },
+        "Silver Lynel Saber Horn": {
+            "name": "Silver Lynel Saber Horn",
+            "image": "Silver_Lynel_Saber_Horn.png",
+            "wiki": "https://www.zeldadungeon.net/wiki/Silver_Lynel_Saber_Horn",
+            "sortOrder": 167
+        },
         "Silver Moblin Horn": {
             "name": "Silver Moblin Horn",
             "image": "Silver_Moblin_Horn.png",

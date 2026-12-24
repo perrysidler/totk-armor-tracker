@@ -21,6 +21,7 @@ export const ArmorObtained = ({ name, obtained, onObtainedChange }: IArmorObtain
                 <input
                     id={`${armorIdName}-obtained`}
                     type="checkbox"
+                    aria-label={`${name} obtained`}
                     onChange={onChange}
                     defaultChecked={obtained}
                     className="h-5 w-5 rounded-sm border-2 border-neutral-500 bg-transparent checked:bg-neutral-500 focus:text-transparent focus:ring-0 focus:ring-offset-0 focus-visible:border-2 focus-visible:border-neutral-200 checked:hover:bg-neutral-500 checked:focus:bg-neutral-500 checked:focus-visible:border-2 checked:focus-visible:border-neutral-200"

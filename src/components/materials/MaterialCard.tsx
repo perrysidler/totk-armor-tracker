@@ -27,7 +27,7 @@ export const MaterialCard = ({ material, onQuantityChange }: IMaterialCardProps)
             </span>
             <span className="material-required">{material.quantityRequired}</span>
             <span className="material-inventory">
-                <MaterialInventory defaultQuantity={quantityInventory}
+                <MaterialInventory name={material.name} defaultQuantity={quantityInventory}
                                    onQuantityChange={onChange}
                 />
                 {/*{material.quantityInventory}*/}

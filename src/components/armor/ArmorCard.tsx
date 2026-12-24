@@ -1,9 +1,9 @@
 import { ArmorLevel } from "@/components/armor/ArmorLevel";
 import { ArmorObtained } from "@/components/armor/ArmorObtained";
 import { Armor } from "@/types/Armors";
-import { Clamp } from "@/utils/utils";
+import { Clamp, upgradeRupeeCosts } from "@/utils/utils";
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 interface IArmorCardProps {
     armorData: Armor,
@@ -30,7 +30,8 @@ export const ArmorCard = ({ armorData, onLevelIncrement, onObtainedChange }: IAr
                 <Image className="mx-auto" src={`/images/${armorData.image}`} width="192" height="192"
                        alt={armorData.name} />
                 <a className="absolute top-[0.24rem] left-[0.48rem] text-neutral-500" href={armorData.wiki}
-                   target="_blank" title="Open in Zelda Dungeon Wiki">
+                   target="_blank" title="Open in Zelda Dungeon Wiki"
+                   aria-label={`Open ${armorData.name} in Zelda Dungeon Wiki`}>
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5}
                          stroke="currentColor" className="w-[1.80rem] h-[1.80rem]">
                         <path strokeLinecap="round" strokeLinejoin="round"
@@ -45,7 +46,7 @@ export const ArmorCard = ({ armorData, onLevelIncrement, onObtainedChange }: IAr
             <span className="my-2 w-full text-xl font-medium">{armorData.name}</span>
             {armorData.isUpgradable
                 ? (
-                    <ArmorLevel level={armorData.currentLevel} obtained={armorData.obtained}
+                    <ArmorLevel name={armorData.name} level={armorData.currentLevel} obtained={armorData.obtained}
                                 onLevelChange={levelHandler} />
                 )
                 : (
@@ -53,13 +54,18 @@ export const ArmorCard = ({ armorData, onLevelIncrement, onObtainedChange }: IAr
                         Cannot be upgraded
                     </div>
                 )}
-            <ul className="mb-auto min-h-[3rem] sm:h-[4.5rem] pb-2">
+            <ul className="mb-auto min-h-[3rem] sm:h-[6rem] pb-2">
                 {armorData.upgrades && armorData.upgrades[level]
-                    ? armorData.upgrades[level].map(upgrade => (
-                        <li key={Math.random()}>
-                            <span>{`${upgrade.name} - ${upgrade.quantity}`}</span>
-                        </li>
-                    ))
+                    ? (
+                        <Fragment>
+                            {armorData.upgrades[level].map(upgrade => (
+                                <li key={upgrade.name}>
+                                    <span>{`${upgrade.name} - ${upgrade.quantity}`}</span>
+                                </li>
+                            ))}
+                            <li className="text-[#b99f65]">{`Rupees - ${upgradeRupeeCosts[level]}`}</li>
+                        </Fragment>
+                    )
                     : armorData.upgrades && level === 4
                         ? (
                             <li>
