@@ -39,7 +39,7 @@ const sortSetName = (a: Armor, b: Armor, dir: number) => {
 export const ArmorList = () => {
     const { armors, setArmors, materials, setMaterials } = trackerStore();
     const { searchTerm, sortBy, sortDirection } = trackerStore();
-    const { showObtained, showNotObtained, showOnlyUpgradeable } = trackerStore();
+    const { statusFilter, upgradesFilter, hideMaxed } = trackerStore();
     let sortMethod: (a: Armor, b: Armor, dir: number) => number;
 
     switch (sortBy.value) {
@@ -63,8 +63,9 @@ export const ArmorList = () => {
 
     const normalizedSearch = searchTerm.trim().toLowerCase();
     const filteredArmors = Object.values(armors).filter(armor => armor.name.toLowerCase().includes(normalizedSearch))
-        .filter(armor => showObtained && armor.obtained || showNotObtained && !armor.obtained || (!showObtained && !showNotObtained))
-        .filter(armor => !showOnlyUpgradeable || armor.isUpgradable)
+        .filter(armor => statusFilter === "all" || armor.obtained === (statusFilter === "obtained"))
+        .filter(armor => upgradesFilter === "all" || armor.isUpgradable === (upgradesFilter === "upgradeable"))
+        .filter(armor => !hideMaxed || !armor.isUpgradable || armor.currentLevel < 4)
         .sort(sortArmors);
 
     const levelIncrementHandler = (name: string, increment: number) => {
